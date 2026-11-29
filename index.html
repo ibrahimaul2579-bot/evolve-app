@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a15">
+<meta name="description" content="EVOLVE — personal fitness, nutrition, recovery, and progress tracker.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>EVOLVE — Better, One Day at a Time</title>
+<style>
+:root{--bg:#0b100d;--panel:#121c16;--panel2:#18251d;--line:#2a3b30;--text:#edf5ef;--muted:#9aada0;--green:#68d391;--green2:#2da866;--red:#f08b8b;--yellow:#f1c66d;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#14251a 0,#0b100d 52%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{padding:22px 18px 12px;max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:27px;letter-spacing:3px;font-weight:900;color:var(--green)}.tag{font-size:11px;color:var(--muted);letter-spacing:.5px}
+main{max-width:1050px;margin:auto;padding:8px 16px 100px}.tabs{display:flex;gap:7px;overflow:auto;padding:8px 2px 15px;position:sticky;top:0;background:#0b100ded;z-index:5}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px 13px;border-radius:999px;white-space:nowrap}.tab.active{background:#21432e;color:#dff9e7;border-color:#39764f}
+.page{display:none}.page.active{display:block}.hero{background:linear-gradient(135deg,#1d3a29,#132019);border:1px solid #34533e;border-radius:24px;padding:20px;margin:6px 0 15px}
+h1{font-size:23px;margin:0 0 4px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:12px;min-width:0}.metric{font-size:25px;font-weight:800;color:var(--green)}.metric-label{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:grid;gap:9px}.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--green);color:#082012;font-weight:750}.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a2424;color:#ffdada}.btn.smallbtn{padding:7px 10px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;background:#0d1510;color:var(--text);padding:10px;outline:none}textarea{min-height:78px;resize:vertical}label{font-size:12px;color:var(--muted);display:block;margin:5px 0}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.full{grid-column:1/-1}
+.item{padding:11px;border:1px solid var(--line);border-radius:13px;background:#101912;margin:8px 0}.pill{font-size:11px;border-radius:99px;padding:4px 8px;background:#20382a;color:#a9e9bd}.bar{height:8px;border-radius:9px;background:#253329;overflow:hidden}.bar span{display:block;height:100%;background:var(--green);width:0}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0b100df2;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:8}
+.notice{background:#292414;border:1px solid #5a4a24;color:#f2dfae;border-radius:12px;padding:11px;font-size:12px;margin:12px 0}
+.empty{color:var(--muted);font-size:13px;padding:12px;text-align:center}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.contentgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.contentgrid .card{height:fit-content}}
+@media(max-width:430px){header{padding-top:17px}.grid{gap:8px}.card{padding:12px}.hero{padding:17px}.fieldgrid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">EVOLVE<span style="color:#edf5ef">.</span></div><div class="tag">BETTER, ONE DAY AT A TIME</div></div><div class="pill">PERSONAL TRACKER</div></header>
+<main>
+<div class="tabs" id="tabs">
+<button class="tab active" data-page="home">Home</button><button class="tab" data-page="workout">Workout</button><button class="tab" data-page="nutrition">Nutrition</button><button class="tab" data-page="recovery">Recovery</button><button class="tab" data-page="journal">Journal</button><button class="tab" data-page="progress">Progress</button><button class="tab" data-page="settings">Settings</button>
+</div>
+<section id="home" class="page active">
+<div class="hero"><div class="small" id="today"></div><h1>Keep evolving.</h1><div class="muted">Catat usaha kecilmu. Tidak harus sempurna setiap hari.</div></div>
+<div class="grid">
+<div class="card"><div class="metric" id="weekWorkouts">0</div><div class="metric-label">Workout minggu ini</div></div>
+<div class="card"><div class="metric" id="mealCount">0</div><div class="metric-label">Catatan makanan hari ini</div></div>
+<div class="card"><div class="metric" id="journalCount">0</div><div class="metric-label">Jurnal hari ini</div></div>
+<div class="card"><div class="metric" id="checkCount">—</div><div class="metric-label">Check-in hari ini</div></div>
+</div>
+<div class="contentgrid">
+<div class="card"><div class="row"><h2>Jadwal latihan</h2><span class="pill" id="dayLabel"></span></div><div id="todayWorkout" class="muted"></div><button class="btn secondary" onclick="showPage('workout')">Buka workout</button></div>
+<div class="card"><h2>Quick check-in</h2><div class="fieldgrid">
+<div><label>Energi</label><select id="quickEnergy"><option>Normal</option><option>Segar</option><option>Agak lelah</option><option>Sangat lelah</option></select></div>
+<div><label>Kondisi tubuh</label><select id="quickBody"><option>Nyaman</option><option>Sedikit pegal</option><option>Lelah</option><option>Ada rasa sakit/nyeri</option></select></div>
+<div class="full"><label>Kualitas tidur</label><select id="quickSleep"><option>Cukup</option><option>Baik</option><option>Kurang</option></select></div></div><button class="btn" onclick="saveCheckin()">Simpan check-in</button></div>
+</div>
+<div class="notice">Gunakan catatan sebagai panduan, bukan penilaian. Istirahat saat tubuh membutuhkan. Jangan memaksakan latihan ketika sakit atau nyeri.</div>
+</section>
+
+<section id="workout" class="page">
+<div class="row"><div><h1>Workout tracker</h1><div class="muted small">Jadwal bawaan bisa kamu ubah.</div></div><button class="btn smallbtn" onclick="editSchedule()">Edit jadwal</button></div>
+<div class="card"><div class="row"><h2 id="workDayTitle">Latihan hari ini</h2><span class="pill" id="workDayPill"></span></div><div id="scheduleList"></div></div>
+<div class="card"><h2>Catat sesi latihan</h2><div class="fieldgrid">
+<div><label>Tanggal</label><input type="date" id="workDate"></div>
+<div><label>Durasi (menit)</label><input type="number" min="1" max="240" id="workDuration" placeholder="45"></div>
+<div class="full"><label>Latihan yang dilakukan</label><textarea id="workMoves" placeholder="Contoh: Pike push-up 3×8, lateral raise 3×12"></textarea></div>
+<div class="full"><label>Catatan (opsional)</label><input id="workNote" placeholder="Energi, teknik, atau progres"></div>
+</div><button class="btn" onclick="saveWorkout()">Simpan workout</button></div>
+<div class="card"><h2>Riwayat workout</h2><div id="workHistory"></div></div>
+</section>
+
+<section id="nutrition" class="page">
+<h1>Nutrition journal</h1><p class="muted small">Catat nama makanan, perkiraan porsi, dan evaluasi sederhana. Tidak wajib menghitung kalori.</p>
+<div class="card"><h2>Tambah catatan makanan</h2><div class="fieldgrid">
+<div><label>Tanggal</label><input type="date" id="foodDate"></div>
+<div><label>Waktu makan</label><select id="foodType"><option>Sarapan</option><option>Makan siang</option><option>Makan malam</option><option>Camilan</option><option>Minuman</option></select></div>
+<div class="full"><label>Nama makanan/minuman</label><input id="foodName" placeholder="Contoh: nasi, tempe, sayur"></div>
+<div><label>Perkiraan porsi</label><input id="foodPortion" placeholder="Contoh: 1 piring"></div>
+<div><label>Evaluasi nutrisi</label><select id="foodEval"><option>Cukup beragam</option><option>Ada sumber protein</option><option>Ada sayur/buah</option><option>Belum terlalu beragam</option><option>Belum yakin</option></select></div>
+<div class="full"><label>Catatan (opsional)</label><input id="foodNote" placeholder="Misalnya: makan bersama MBG"></div>
+</div><button class="btn" onclick="saveFood()">Simpan makanan</button></div>
+<div class="card"><h2>Catatan makanan</h2><div id="foodHistory"></div></div>
+</section>
+
+<section id="recovery" class="page">
+<h1>Recovery & check-in</h1><p class="muted small">Pantau energi, tidur, dan kondisi tubuh tanpa harus mengisi semuanya setiap hari.</p>
+<div class="card"><h2>Check-in hari ini</h2><div class="fieldgrid">
+<div><label>Energi</label><select id="energy"><option>Normal</option><option>Segar</option><option>Agak lelah</option><option>Sangat lelah</option></select></div>
+<div><label>Kualitas tidur</label><select id="sleep"><option>Cukup</option><option>Baik</option><option>Kurang</option></select></div>
+<div class="full"><label>Kondisi tubuh</label><select id="body"><option>Nyaman</option><option>Sedikit pegal</option><option>Lelah</option><option>Ada rasa sakit/nyeri</option></select></div>
+</div><button class="btn" onclick="saveCheckin(true)">Simpan check-in</button></div>
+<div class="card"><h2>Riwayat check-in</h2><div id="checkHistory"></div></div>
+</section>
+
+<section id="journal" class="page">
+<h1>Daily journal</h1><p class="muted small">Jurnal sederhana. Boleh dilewati jika sedang sibuk.</p>
+<div class="card"><div class="fieldgrid">
+<div><label>Tanggal</label><input type="date" id="journalDate"></div>
+<div><label>Suasana hari ini</label><select id="journalMood"><option>Baik</option><option>Biasa saja</option><option>Kurang baik</option><option>Belum ingin menilai</option></select></div>
+<div class="full"><label>Apa yang berhasil hari ini?</label><textarea id="journalWin"></textarea></div>
+<div class="full"><label>Apa yang ingin diperbaiki?</label><textarea id="journalImprove"></textarea></div>
+<div class="full"><label>Catatan tambahan</label><textarea id="journalNote"></textarea></div>
+</div><button class="btn" onclick="saveJournal()">Simpan jurnal</button></div>
+<div class="card"><h2>Jurnal sebelumnya</h2><div id="journalHistory"></div></div>
+</section>
+
+<section id="progress" class="page">
+<h1>Progress & reports</h1><p class="muted small">Lihat konsistensi dan kemampuan dari waktu ke waktu.</p>
+<div class="card"><h2>Catat pengukuran (opsional)</h2><div class="fieldgrid">
+<div><label>Tanggal</label><input type="date" id="measureDate"></div>
+<div><label>Berat badan (kg)</label><input type="number" step=".1" min="1" max="300" id="measureWeight" placeholder="Opsional"></div>
+<div><label>Tinggi (cm)</label><input type="number" step=".1" min="50" max="250" id="measureHeight" placeholder="Opsional"></div>
+<div><label>Catatan performa</label><input id="measurePerformance" placeholder="Contoh: pull-up terasa lebih terkontrol"></div>
+<div class="full"><label>Catatan perubahan/kemampuan</label><textarea id="measureNote" placeholder="Apa yang terasa berkembang?"></textarea></div>
+</div><button class="btn" onclick="saveMeasure()">Simpan pengukuran</button></div>
+<div class="card"><div class="row"><h2>Laporan</h2><select id="reportPeriod" style="width:auto" onchange="renderReport()"><option value="week">Mingguan</option><option value="month">Bulanan</option></select></div><div id="report"></div></div>
+<div class="card"><h2>Riwayat pengukuran</h2><div id="measureHistory"></div></div>
+</section>
+
+<section id="settings" class="page">
+<h1>Settings</h1>
+<div class="card"><h2>Pengingat</h2><p class="muted small">Atur pengingat sesuai jadwalmu. Notifikasi memerlukan izin browser dan dukungan perangkat.</p>
+<div class="fieldgrid"><div><label>Jam pengingat</label><input type="time" id="reminderTime" value="19:00"></div><div><label>Jenis pengingat</label><select id="reminderType"><option>Check-in/jurnal</option><option>Workout</option><option>Evaluasi mingguan</option></select></div><div class="full"><label>Hari</label><div id="days" class="row" style="flex-wrap:wrap;justify-content:flex-start"></div></div></div>
+<div class="row" style="margin-top:12px"><button class="btn" onclick="saveReminder()">Simpan pengingat</button><button class="btn secondary" onclick="askNotification()">Izin notifikasi</button></div><div id="reminderStatus" class="muted small" style="margin-top:8px"></div>
+</div>
+<div class="card"><h2>Jadwal workout</h2><div id="settingsSchedule"></div><button class="btn secondary" onclick="editSchedule()">Ubah jadwal</button></div>
+<div class="card"><h2>Backup data</h2><p class="muted small">Simpan salinan data secara berkala. File backup dapat dipindahkan ke perangkat lain.</p><div class="row"><button class="btn" onclick="exportData()">Ekspor backup</button><label class="btn secondary" style="margin:0;cursor:pointer">Impor backup<input type="file" accept="application/json" id="importFile" hidden onchange="importData(event)"></label></div></div>
+<div class="card"><h2>Info aplikasi</h2><p class="muted small">EVOLVE menyimpan data di browser perangkat ini. Menghapus data browser atau mengganti perangkat dapat menghilangkan catatan jika belum dibackup.</p><button class="btn secondary" onclick="installApp()">Pasang EVOLVE</button></div>
+</section>
+</main>
+<nav class="bottom"><div class="small muted">EVOLVE • Your pace, your progress.</div></nav>
+<script>
+const KEY='evolve_v1_data';
+const defaults={
+ schedule:{
+  Monday:{title:'Shoulders',moves:['Pike push-up','Lateral raise (botol/beban ringan)']},
+  Tuesday:{title:'Triceps',moves:['Close push-up','Triceps extension ringan (opsional)']},
+  Wednesday:{title:'Back',moves:['Pull-up atau bent-over row','Superman hold']},
+  Thursday:{title:'Chest & legs',moves:['Push-up','Squat','Lunges']},
+  Friday:{title:'Recovery / istirahat',moves:[]},Saturday:{title:'Recovery / istirahat',moves:[]},Sunday:{title:'Recovery / istirahat',moves:[]}
+ },
+ workouts:[],foods:[],checks:[],journals:[],measures:[],reminder:{time:'19:00',type:'Check-in/jurnal',days:[1,2,3,4,5,6,0]}
+};
+let data=load();
+function load(){try{return {...structuredClone(defaults),...(JSON.parse(localStorage.getItem(KEY))||{})}}catch(e){return structuredClone(defaults)}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
+function today(){return new Date().toISOString().slice(0,10)}
+function fmt(d){return new Date(d+'T12:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+function dayName(d=today()){return new Date(d+'T12:00:00').toLocaleDateString('en-US',{weekday:'long'})}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.page===p));window.scrollTo(0,0)}
+document.getElementById('tabs').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)showPage(b.dataset.page)});
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function entries(id,arr,empty){let el=document.getElementById(id);el.innerHTML=arr.length?arr.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${esc(x.title||x.name||x.date)}</b><span class="small muted">${fmt(x.date)}</span></div>${x.detail?`<div class="muted small">${esc(x.detail)}</div>`:''}${x.note?`<div class="small">${esc(x.note)}</div>`:''}</div>`).join(''):`<div class="empty">${empty}</div>`}
+function renderAll(){renderHome();renderWorkout();renderFood();renderCheck();renderJournal();renderProgress();renderSettings()}
+function renderHome(){
+ let d=today(), dow=dayName(), weekStart=new Date();weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));let ws=weekStart.toISOString().slice(0,10);
+ document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ document.getElementById('weekWorkouts').textContent=data.workouts.filter(x=>x.date>=ws&&x.date<=d).length;
+ document.getElementById('mealCount').textContent=data.foods.filter(x=>x.date===d).length;
+ document.getElementById('journalCount').textContent=data.journals.filter(x=>x.date===d).length;
+ document.getElementById('checkCount').textContent=data.checks.some(x=>x.date===d)?'✓':'—';
+ document.getElementById('dayLabel').textContent=dow;
+ let s=data.schedule[dow];document.getElementById('todayWorkout').innerHTML=`<b>${esc(s.title)}</b><p class="muted small">${s.moves.length?s.moves.map(esc).join(' • '):'Hari pemulihan. Istirahat atau aktivitas ringan sesuai kondisi.'}</p>`;
+}
+function renderWorkout(){
+ let d=today(),dn=dayName(),s=data.schedule[dn];document.getElementById('workDayTitle').textContent=s.title;document.getElementById('workDayPill').textContent=dn;
+ document.getElementById('scheduleList').innerHTML=s.moves.length?s.moves.map(m=>`<div class="item">${esc(m)}</div>`).join(''):'<div class="empty">Hari pemulihan. Tidak ada latihan terjadwal.</div>';
+ document.getElementById('workHistory').innerHTML=data.workouts.length?data.workouts.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${fmt(x.date)}</b><span class="pill">${x.duration?x.duration+' menit':'Sesi latihan'}</span></div><div class="small">${esc(x.moves)}</div><div class="muted small">${esc(x.note)}</div><button class="btn danger smallbtn" onclick="removeItem('workouts','${x.id}')">Hapus</button></div>`).join(''):'<div class="empty">Belum ada catatan workout.</div>';
+}
+function renderFood(){document.getElementById('foodHistory').innerHTML=data.foods.length?data.foods.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${esc(x.name)}</b><span class="small muted">${fmt(x.date)}</span></div><div class="small muted">${esc(x.type)} • ${esc(x.portion)} • ${esc(x.eval)}</div><div class="small">${esc(x.note)}</div><button class="btn danger smallbtn" onclick="removeItem('foods','${x.id}')">Hapus</button></div>`).join(''):'<div class="empty">Belum ada catatan makanan.</div>'}
+function renderCheck(){document.getElementById('checkHistory').innerHTML=data.checks.length?data.checks.slice().reverse().map(x=>`<div class="item"><b>${fmt(x.date)}</b><div class="small muted">Energi: ${esc(x.energy)} • Tidur: ${esc(x.sleep)} • Tubuh: ${esc(x.body)}</div></div>`).join(''):'<div class="empty">Belum ada check-in.</div>'}
+function renderJournal(){document.getElementById('journalHistory').innerHTML=data.journals.length?data.journals.slice().reverse().map(x=>`<div class="item"><div class="row"><b>${fmt(x.date)}</b><span class="pill">${esc(x.mood)}</span></div><div class="small">Berhasil: ${esc(x.win)}</div><div class="small">Perbaikan: ${esc(x.improve)}</div><div class="small muted">${esc(x.note)}</div><button class="btn danger smallbtn" onclick="removeItem('journals','${x.id}')">Hapus</button></div>`).join(''):'<div class="empty">Belum ada jurnal. Boleh mulai kapan saja.</div>'}
+function renderProgress(){
+ document.getElementById('measureHistory').innerHTML=data.measures.length?data.measures.slice().reverse().map(x=>`<div class="item"><b>${fmt(x.date)}</b><div class="small muted">${x.weight?esc(x.weight)+' kg • ':''}${x.height?esc(x.height)+' cm':''}</div><div class="small">${esc(x.performance)} ${esc(x.note)}</div></div>`).join(''):'<div class="empty">Belum ada pengukuran. Tidak perlu dilakukan terlalu sering.</div>';
+ renderReport();
+}
+function renderReport(){
+ let p=document.getElementById('reportPeriod').value,now=new Date(),start=new Date(now);
+ if(p==='week')start.setDate(now.getDate()-6);else start.setDate(1);
+ let st=start.toISOString().slice(0,10),en=today(),w=data.workouts.filter(x=>x.date>=st&&x.date<=en),f=data.foods.filter(x=>x.date>=st&&x.date<=en),j=data.journals.filter(x=>x.date>=st&&x.date<=en),c=data.checks.filter(x=>x.date>=st&&x.date<=en);
+ document.getElementById('report').innerHTML=`<div class="grid"><div><div class="metric">${w.length}</div><div class="metric-label">Sesi workout</div></div><div><div class="metric">${f.length}</div><div class="metric-label">Catatan makanan</div></div><div><div class="metric">${c.length}</div><div class="metric-label">Check-in</div></div><div><div class="metric">${j.length}</div><div class="metric-label">Jurnal</div></div></div><hr><div class="small muted">Periode: ${fmt(st)} – ${fmt(en)}</div><p class="small">Laporan ini menghitung catatan yang tersimpan, bukan menilai keberhasilan atau kesehatanmu. Hari tanpa catatan tidak otomatis berarti gagal.</p>`;
+}
+function renderSettings(){
+ document.getElementById('settingsSchedule').innerHTML=Object.entries(data.schedule).map(([day,s])=>`<div class="item"><b>${day}</b> — ${esc(s.title)}<div class="muted small">${s.moves.map(esc).join(' • ')||'Recovery/rest'}</div></div>`).join('');
+ document.getElementById('reminderTime').value=data.reminder.time;document.getElementById('reminderType').value=data.reminder.type;
+ let days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];document.getElementById('days').innerHTML=days.map((d,i)=>`<label style="display:flex;gap:5px;align-items:center"><input type="checkbox" value="${i}" ${data.reminder.days.includes(i)?'checked':''} style="width:auto">${d}</label>`).join('');
+ document.getElementById('reminderStatus').textContent='Pengingat tersimpan: '+data.reminder.time+' • '+data.reminder.type+'. Browser tidak menjamin notifikasi terjadwal jika aplikasi ditutup.';
+}
+function id(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function saveWorkout(){let moves=document.getElementById('workMoves').value.trim();if(!moves){alert('Isi latihan yang dilakukan dulu.');return}data.workouts.push({id:id(),date:document.getElementById('workDate').value||today(),duration:document.getElementById('workDuration').value,moves,note:document.getElementById('workNote').value});persist();document.getElementById('workMoves').value='';document.getElementById('workNote').value='';alert('Workout tersimpan.')}
+function saveFood(){let name=document.getElementById('foodName').value.trim();if(!name){alert('Isi nama makanan/minuman.');return}data.foods.push({id:id(),date:document.getElementById('foodDate').value||today(),type:document.getElementById('foodType').value,name,portion:document.getElementById('foodPortion').value,eval:document.getElementById('foodEval').value,note:document.getElementById('foodNote').value});persist();document.getElementById('foodName').value='';document.getElementById('foodPortion').value='';document.getElementById('foodNote').value='';alert('Catatan makanan tersimpan.')}
+function saveCheck(fromPage=false){let x={date:today(),energy:document.getElementById(fromPage?'energy':'quickEnergy').value,sleep:document.getElementById(fromPage?'sleep':'quickSleep').value,body:document.getElementById(fromPage?'body':'quickBody').value};data.checks=data.checks.filter(c=>c.date!==x.date);data.checks.push(x);persist();alert('Check-in tersimpan.')}
+function saveJournal(){let x={id:id(),date:document.getElementById('journalDate').value||today(),mood:document.getElementById('journalMood').value,win:document.getElementById('journalWin').value,improve:document.getElementById('journalImprove').value,note:document.getElementById('journalNote').value};if(!x.win&&!x.improve&&!x.note){alert('Isi satu catatan singkat, atau lewati jurnal hari ini.');return}data.journals.push(x);persist();['journalWin','journalImprove','journalNote'].forEach(k=>document.getElementById(k).value='');alert('Jurnal tersimpan.')}
+function saveMeasure(){let x={date:document.getElementById('measureDate').value||today(),weight:document.getElementById('measureWeight').value,height:document.getElementById('measureHeight').value,performance:document.getElementById('measurePerformance').value,note:document.getElementById('measureNote').value};if(!x.weight&&!x.height&&!x.performance&&!x.note){alert('Isi minimal satu bagian.');return}data.measures.push(x);persist();alert('Pengukuran tersimpan.')}
+function removeItem(k,i){if(confirm('Hapus catatan ini?')){data[k]=data[k].filter(x=>x.id!==i);persist()}}
+function editSchedule(){let day=prompt('Nama hari (Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday):');if(!day||!data.schedule[day])return alert('Nama hari tidak dikenali. Gunakan ejaan bahasa Inggris seperti daftar.');let title=prompt('Nama sesi:',data.schedule[day].title);if(title===null)return;let moves=prompt('Daftar latihan, pisahkan dengan koma. Kosongkan untuk recovery:',data.schedule[day].moves.join(', '));if(moves===null)return;data.schedule[day]={title,moves:moves.split(',').map(x=>x.trim()).filter(Boolean)};persist();alert('Jadwal diperbarui.')}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='evolve-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.schedule||!Array.isArray(x.workouts)||!Array.isArray(x.foods))throw 0;if(confirm('Impor backup akan mengganti data EVOLVE saat ini. Lanjutkan?')){data={...structuredClone(defaults),...x};persist();alert('Backup berhasil diimpor.')}}catch(err){alert('File backup tidak valid.')}e.target.value=''};r.readAsText(f)}
+function saveReminder(){data.reminder.time=document.getElementById('reminderTime').value;data.reminder.type=document.getElementById('reminderType').value;data.reminder.days=[...document.querySelectorAll('#days input:checked')].map(x=>+x.value);persist();alert('Pengaturan pengingat tersimpan.')}
+async function askNotification(){if(!('Notification'in window)){alert('Browser ini tidak mendukung notifikasi.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Izin notifikasi aktif. Catatan: browser belum tentu menjalankan pengingat tepat waktu saat aplikasi ditutup.':'Izin notifikasi belum diberikan.')}
+function installApp(){if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt=null}else alert('Untuk memasang: buka menu browser (⋮), pilih “Tambahkan ke layar utama” atau “Install app”.')}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.deferredPrompt=e});
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+['workDate','foodDate','journalDate','measureDate'].forEach(k=>document.getElementById(k).value=today());
+renderAll();
+</script>
+</body></html>

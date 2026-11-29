@@ -1,0 +1,17 @@
+{
+  "name": "EVOLVE — Personal Progress Tracker",
+  "short_name": "EVOLVE",
+  "description": "Better, One Day at a Time",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b100d",
+  "theme_color": "#101a15",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
