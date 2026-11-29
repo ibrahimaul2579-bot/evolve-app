@@ -85,7 +85,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 <div><label>Energi</label><select id="energy"><option>Normal</option><option>Segar</option><option>Agak lelah</option><option>Sangat lelah</option></select></div>
 <div><label>Kualitas tidur</label><select id="sleep"><option>Cukup</option><option>Baik</option><option>Kurang</option></select></div>
 <div class="full"><label>Kondisi tubuh</label><select id="body"><option>Nyaman</option><option>Sedikit pegal</option><option>Lelah</option><option>Ada rasa sakit/nyeri</option></select></div>
-</div><button class="btn" onclick="saveCheck(true)">Simpan check-in</button></div>
+</div><button class="btn" onclick="testRecovery()">Tes fungsi</button></div>
 <div class="card"><h2>Riwayat check-in</h2><div id="checkHistory"></div></div>
 </section>
 
@@ -186,7 +186,9 @@ function renderSettings(){
 function id(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
 function saveWorkout(){let moves=document.getElementById('workMoves').value.trim();if(!moves){alert('Isi latihan yang dilakukan dulu.');return}data.workouts.push({id:id(),date:document.getElementById('workDate').value||today(),duration:document.getElementById('workDuration').value,moves,note:document.getElementById('workNote').value});persist();document.getElementById('workMoves').value='';document.getElementById('workNote').value='';alert('Workout tersimpan.')}
 function saveFood(){let name=document.getElementById('foodName').value.trim();if(!name){alert('Isi nama makanan/minuman.');return}data.foods.push({id:id(),date:document.getElementById('foodDate').value||today(),type:document.getElementById('foodType').value,name,portion:document.getElementById('foodPortion').value,eval:document.getElementById('foodEval').value,note:document.getElementById('foodNote').value});persist();document.getElementById('foodName').value='';document.getElementById('foodPortion').value='';document.getElementById('foodNote').value='';alert('Catatan makanan tersimpan.')}
-function saveCheck(fromPage=false){let x={date:today(),energy:document.getElementById(fromPage?'energy':'quickEnergy').value,sleep:document.getElementById(fromPage?'sleep':'quickSleep').value,body:document.getElementById(fromPage?'body':'quickBody').value};data.checks=data.checks.filter(c=>c.date!==x.date);data.checks.push(x);persist();alert('Check-in tersimpan.')}
+function saveCheck(fromPage=false){let x={date:today(),energy:document.getElementById(fromPage?'energy':'quickEnergy').value,sleep:document.getElementById(fromPage?'sleep':'quickSleep').value,body:document.getElementById(fromPage?'body':'quickBody').value};data.checks=data.checks.filter(c=>c.date!==x.date);data.checks.push(x);persist();alert('Check-in tersimpan.')}window.testRecovery = function(){
+  alert(typeof saveCheck);
+};
 function saveJournal(){let x={id:id(),date:document.getElementById('journalDate').value||today(),mood:document.getElementById('journalMood').value,win:document.getElementById('journalWin').value,improve:document.getElementById('journalImprove').value,note:document.getElementById('journalNote').value};if(!x.win&&!x.improve&&!x.note){alert('Isi satu catatan singkat, atau lewati jurnal hari ini.');return}data.journals.push(x);persist();['journalWin','journalImprove','journalNote'].forEach(k=>document.getElementById(k).value='');alert('Jurnal tersimpan.')}
 function saveMeasure(){let x={date:document.getElementById('measureDate').value||today(),weight:document.getElementById('measureWeight').value,height:document.getElementById('measureHeight').value,performance:document.getElementById('measurePerformance').value,note:document.getElementById('measureNote').value};if(!x.weight&&!x.height&&!x.performance&&!x.note){alert('Isi minimal satu bagian.');return}data.measures.push(x);persist();alert('Pengukuran tersimpan.')}
 function removeItem(k,i){if(confirm('Hapus catatan ini?')){data[k]=data[k].filter(x=>x.id!==i);persist()}}
